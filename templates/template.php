@@ -28,7 +28,7 @@
 		 <img src="../images/imagem3.png" alt="cidade conectada" width="1100" height="500">
 	    <div class="carousel-caption">
 		  <h3>Versatilidade</h3>
-		  <p>Nosso compromisso!!</p>
+		  <p>Nosso compromisso!</p>
 		</div>   
 	 </div>
   </div>
@@ -101,11 +101,11 @@
 	 	<img class="cardImagem" src="../images/produtos/th.jpg" alt="rede">
       <div class="card-body">
       	<h5 class="card-title">
-      		Novas perspectivas,
+      		Novas perspectivas
       	</h5>
         <p class="card-text">
       		Um cenário de arte
-      		comtemporânia 
+      		comtenporânia 
       	</p>
       	<a href="vendas.php" class="btn btn-primary">Compre</a>
        </div>
@@ -119,8 +119,8 @@
       		Novo mundo
       	</h5>
       	<p class="card-text">
-      		Um novo método
-      	    mundo em equilíbrio
+      		  Um novo método
+      	    Um mundo em mudança
       	  </p>
       	    <a href="vendas.php" class="btn btn-primary">Compre</a>
        </div>

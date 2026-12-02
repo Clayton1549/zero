@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <title>Login</title>
-  <link href="../bootstrap/bootstrap.min.css"  rel="stylesheet">
+  <link href="../bootstrap/bootstrap.min.css" rel="stylesheet">
   <link rel="stylesheet" href="../css/img.css">
   <link rel="shortcut icon" href="../images/favicon/favicon.png"> 
 </head>
 <body>
  <nav class="navbar bg-dark navbar-dark navbar-expand-lg">
    <a class="navbar-brand" href="../index.php"><img src="../images/icones/logo_b.jpg" alt="logo"></a>
-	   <!-- menu sanduich -->
+	<!-- menu sanduíche -->
 	<button class="navbar-toggler" data-toggle="collapse" data-target="#menu">
 	  <span class="navbar-toggler-icon"></span>
 	</button>
@@ -26,31 +26,31 @@
     </div>
 </nav>
    <br><br><br>
-	 <div class="container diplay-5 text-secondary">
-	  <h1>Digite seu E-mail e senha para Entrar.</h1>
+	 <div class="container diplay-4 text-secondary">
+	  <h1>Digite seu e-mail e senha para entrar.</h1>
      </div>
 	 <div class="container border border-primary bg-light">
 	   <h2>Fazer Login</h2>
-	   <p>Garantimos sua privacidade ! </p>
+	   <p>Garantimos sua privacidade!</p>
 	 
 	 <form method="post" action="../logica/login.php" class="was-validated">
 	 <div class="form-group">
 	   <label for="user">Seu E-mail:</label>
-	   <input type="email" class="form-control" id="user" placeholder="Enter email" name="user" required>
+	   <input type="email" class="form-control" id="user" placeholder="Digite seu e-mail" name="user" required>
 	 <div class="valid-feedback">Ok.</div>
-	  <div class="invalid-feedback">Por favor preêncha esse campo.</div>
+	  <div class="invalid-feedback">Por favor preencha esse campo.</div>
 	 </div>
 	 <div class="form-group">
 	  <label for="senha">Sua senha:</label>
-	  <input type="password" class="form-control" id="senha" placeholder="Enter password" name="senha" required>
+	  <input type="password" class="form-control" id="senha" placeholder="Digite sua senha" name="senha" required>
 	 <div class="valid-feedback">Ok.</div>
 	 <div class="invalid-feedback">Por favor preêncha esse campo.</div>
 	 </div>
 	 <div class="form-group form-check">
 	  <label class="form-check-label">
-	  <input class="form-check-input" type="checkbox" name="remember" required> Click aqui para continuar.
+	  <input class="form-check-input" type="checkbox" name="remember" required>Clique aqui para continuar.
 	  <div class="valid-feedback">Ok.</div>
-	  <div class="invalid-feedback">click-me</div>
+	  <div class="invalid-feedback">Por favor, marque esta opção</div>
 	 </label>
 	  </div>
 	  <button type="submit" class="btn btn-primary">Entrar</button>
