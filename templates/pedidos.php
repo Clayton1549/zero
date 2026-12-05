@@ -19,7 +19,7 @@
     </head>
     <body>
      <div class="container text-center">
-	   <h1 class="text-info">Tela cadastro de pedidos</h1>
+	   <h1 class="text-info">Tela de cadastro de pedidos</h1>
 	  </div>
       <hr>
       <?php 
@@ -27,35 +27,35 @@
        date_default_timezone_set('America/Sao_Paulo');
        $x = $_SESSION["inicio"] = date("d-m-Y H:i");
        $d = preg_replace('/[-]/','/', $x);
-       echo "<p style='margin:10px;color:0FOAOA'>$d</p>";
+       echo "<p style='margin:10px;color:#0FOAOA'>$d</p>";
        echo "<p style='margin:10px;color:blue;'>Olá, $logado</p>";
      ?>
       <div class="container-fluid">
       <div class="row">
-      <div  class="col-md-3">
-       <h4 class="text-success">Vamos Cadastar seu pedido ? </h4>
+      <div class="col-md-3">
+       <h4 class="text-success">Vamos cadastrar seu pedido?</h4>
        <br>
-       <p class="text-info">Prencha a quantidade e os campos abaixo e clique proximo, forneça as informações de modo correto para que seu pedido seja aprovado o mais breve possível, assim que aprovado o prazo de entrega pode variar de uma semana ate  um mês dependendo da sua localidade.
+       <p class="text-info">Preencha a quantidade e os campos abaixo e clique em Próximo, Forneça as informações corretamente para que seu pedido seja aprovado o mais breve possível. Após a aprovação, o prazo de entrega pode variar de uma semana até um mês.
        </p>
-       <p class="text-info">Agradecemos por nos escolher !</p>
+       <p class="text-info">Agradecemos por nos escolher!</p>
       </div>
        <div class="col-md-6">
        <?php
         $preco = $_SESSION["preco"];
-        $codigo = $_GET['id'];
+        $codigo = isset($_GET["id"]) ? (int)$_GET["id"] : 0; 
         $sql = "SELECT nome_imagem, imagem, descricao FROM imagens WHERE codigo = ?";
         $stmt = mysqli_prepare($conexao,$sql);
         mysqli_stmt_bind_param($stmt,"i", $codigo);
         mysqli_stmt_execute($stmt);
         $resultado = mysqli_stmt_get_result($stmt);
-	  if($resultado->num_rows > 0) {
+      if(mysqli_num_rows($resultado) > 0) {
 	   while ($row = mysqli_fetch_array($resultado)){
 		$img_template = '<img src="data:image/jpg;base64,'. base64_encode($row[1]) . '" alt= "imagem" width="600" height="200" />';
-            echo '<h4 class="text-success">' . 'Nome do produto : ' .  $row['nome_imagem'] . ' -  Valor unitário   :  R$ ' . $preco  . '</h4>';
+            echo '<h4 class="text-success">' . 'Nome do produto : ' . htmlspecialchars($row['nome_imagem']) . ' - Valor unitário: R$ ' . $preco  . '</h4>';
 			echo '<br>';
 			echo $img_template;
 			echo '<br>';
-			echo '<p class="text-info">' .   $row['descricao'] . '</p>';
+			echo '<p class="text-info">' . htmlspecialchars($row['descricao']) . '</p>';
 				    $nomeImagem =  $row['nome_imagem'];
 
 		             }
@@ -68,16 +68,13 @@
         $result = mysqli_stmt_get_result($stmt);
        if($result->num_rows > 0) {
 	    while($row = $result->fetch_row()) {
-		  $quantidade =   $row[0] ;
+		  $quantidade = $row[0] ;
 		}
 	 } else {
-		 echo "0 results";
+		 echo "0 resultado";
 }
-        $rand = mt_rand() . "\n";
         $NumeroPedido = mt_rand(5, 14);
-        $_SESSION['numeroPedido'] =  $rand . $NumeroPedido; 
         $rand = mt_rand() . "\n";
-        $NumeroPedido = mt_rand(5, 14);
         $_SESSION['numeroPedido'] =  $rand . $NumeroPedido; 
     ?>
        <div class="text-danger bg-light">
@@ -100,47 +97,13 @@
 	  <div class="col-md-3">
         <h4 class="text-success">Quantidade em estoque:<?php echo $quantidade; ?></h4>  
         <br><br><br>
-	<select class="form-control text-primary" id="selecionadoItem" name="selecionadoItem" style="width: 240px;" >
-	   <option class="select"><?php 
-	    if($quantidade <= 8) {
-	     echo '<script> { const el = document.getElementById("select"); if(el) 
-	            el.style.display = "none"; }</script>'; 
-	     } else { echo  $quantidade - 8; } ?>Escolha a quantidade</option>
-       <option class="select"><?php 
-         if($quantidade <= 7){ 
-          echo '<script> { const el = document.getElementById("select"); if(el)    el.style.display = "none"; } </script>';
-         } else { echo  $quantidade - 7; } ?></option>
-        <option class="select"><?php 
-		 if($quantidade <= 6){
-		   echo '<script> { const el = document.getElementById("select"); if(el)
-		           el.style.display = "none"; } </script>'; 
-		 } else { echo  $quantidade - 6; } ?></option>
-         <option class="select"><?php 
-          if($quantidade <= 5){ 
-           echo '<script> { const el = document.getElementById("select"); if(el) 
-                     el.style.display = "none"; } </script>'; 
-         } else { echo  $quantidade - 5; } ?></option>
-         <option class="select"><?php 
-          if($quantidade <= 4){
-           echo '<script> { const el = document.getElementById("select"); if(el)
-                    el.style.display = "none"; } </script>';
-         } else { echo  $quantidade - 4; } ?></option>
-         <option class="select"><?php
-		  if($quantidade <= 3) { 
-		   echo '<script> { const el = document.getElementById("select"); if(el)
-		           el.style.display = "none"; } </script>'; 
-		 } else { echo  $quantidade - 3; } ?></option>
-        <option class="select"><?php if($quantidade <= 2){
-         echo '<script> { const el = document.getElementById("select"); if(el)
-                   el.style.display = "none"; } </script>';
-         } else { echo  $quantidade - 2; } ?></option>
-         <option class="select"><?php 
-			     if($quantidade <= 1){
-			   echo '<script> { const el = document.getElementById("select"); if(el)
-			         el.style.display = "none"; } </script>';
-		 } else { echo  $quantidade - 1; } ?></option>
-		 <option><?php echo  $quantidade; ?></option>
-	</select>
+	    <select class="form-control text-primary" id="selecionadoItem" name="selecionadoItem">
+	    	<?php
+	    	 for($i = 1; $i <= min(8, $quantidade); $i++) {
+	    	 	echo "<option value='$i'>$i</option>";
+	    	 }
+	    	 ?>
+	     </select>
         <br><br><br> 
          
          <h4 class="text-info">Frete Grátis</h4>
@@ -154,7 +117,7 @@
         } else {
 		 echo "<div id='quan'>
 			  	<legend class='text-info'>Quantidade maior que 9 unidades ? </legend>
-			    <input type='number' name='quantidade>9' id='quantidade>9' placeholder='Digite a quantidade...' max='$quantidade' > 
+			    <input type='number' name='quantidade' id='quantidade' placeholder='Digite a quantidade...' max='$quantidade' > 
 				<legend class='text-info'>Tudo certo ? </legend>
 			    <button id='conf' class='btn btn-primary'>Confirmar</button>
 			   </div>";
@@ -168,7 +131,7 @@
 		 <h1 class="text-info">Formulario pedido</h1>
 		<form id="val_pedidos" name="validaPedido" class="was-validated" method="post" action="../logica/validaPedido.php">
         <div class="form-group">
-        <?php echo " <input  class='form-control' type='hidden' name='nome_produto' id='nome_produto' value=' $nomeImagem'> "; ?>
+        <?php echo " <input  class='form-control' type='hidden' name='nome_produto' id='nome_produto' value='$nomeImagem'> "; ?>
        </div>
            <div class="form-group ">
 			 <label for="Nome">Nome completo</label>
@@ -177,7 +140,7 @@
 			<div class="form-group">
 			<div class="form-group">
 			 <label for="">CPF</label>
-			 <input type="text" class="form-control col-md-3" id="cpf" name="cpf" placeholder="Digite seu CPF" maxlength="15" required>
+			 <input type="text" class="form-control col-md-3" id="cpf" name="cpf" placeholder="Digite seu CPF" maxlength="11" required>
 		</div>
 	</div>
 		 <div class="form-row">
@@ -209,12 +172,12 @@
 		<input type="number" class="form-control col-md-3" id="numero" name="numero" required>
 	</div>
         <div class="form-group">
-		 <label for="">Compelemento</label>
-         <input type="text" class="form-control" id="compelemento" name="compelemento" placeholder=" Apartameto,Bloco,etc..." >
+		 <label for="">Complemento</label>
+         <input type="text" class="form-control" id="compelemento" name="compelemento" placeholder="Apartamento, Bloco etc.">
 	</div>
 		<div class="form-group">
 		 <label for="inputReferncia">Referência</label>
-         <input type="text" class="form-control" id="referencia" name="referencia" placeholder=" Proximidade,estação de trem, ect...." required  >
+         <input type="text" class="form-control" id="referencia" name="referencia" placeholder=" Proximidade, estação de trem, etc." required  >
 	</div>
 	    <div class="form-row">
 		<div class="form-group col-md-6">
@@ -258,7 +221,7 @@
         <div class="form-group col-md-6">
 	      <label for="valor">Valor inicial de pagamento:</label>
             <p class="text-info" id="valorPg-b"></p>
-		<?php echo " <input class='form-control' type='number' name='valorPg-b' id='valorPg-b'  placeholder='Confirme a quantidade...' max='$quantidade' min='1'  required> "; ?>
+		<?php echo "<input class='form-control' type='number' name='valorPg-b' id='valorPg-b' placeholder='Confirme a quantidade...' max='$quantidade' min='1' required>"; ?>
           </div>
 	    </div>
 		<div class="form-group">
@@ -269,13 +232,13 @@
 		  </label>
 		</div>
 	</div>
-	    <button id="btconfirma" onclick="myFunction()" name="btconfirma" type="submit"  class="btn btn-primary">Proximo</button>
-	    <button style="background:rgba(340,340,340,0.1);color:salmon;" class="btn btn-primary"> <a href="vendas.php" > Cancelar</a></button>
+	    <button id="btconfirma" name="btconfirma" type="submit"  class="btn btn-primary">Próximo</button>
+	    <button style="background:rgba(340,340,340,0.1);color:salmon;" class="btn btn-primary"> <a href="vendas.php">Cancelar</a></button>
 	</form>
         <br><br><br>
    </div>
 		<br>
-    <?php include '../templates/footer_b.php'; ?>
+    <?php include "../templates/footer_b.php"; ?>
 	<script src="../jQuery/jquery.js"></script>
     <script src="../jQuery/bootstrap.bundle.min.js"></script>
     <script src="../javascript/valida_cpf.js"></script>
@@ -320,12 +283,12 @@
                  
            $('#selecionadoItem').click(function(event){
 		   event.preventDefault();
-		   quantidade = $('#selecionadoItem option:selected').text();
+		  let quantidade = $('#selecionadoItem option:selected').text();
 		 if(quantidade > 8){
-               alert('Acima de 9 unidades digite a quantidade !')
+               alert('Acima de 9 unidades digite a quantidade!')
 	     } else if(quantidade <= 8 ){
-		     document.getElementById("valorPg").innerHTML = 'R$ :  '  + quantidade * <?php echo $preco; ?> 
-		      document.getElementById('valorPg-b').innerHTML = 'R$ :  '  + quantidade * <?php echo $preco; ?>
+		     document.getElementById("valorPg").innerHTML = 'R$:  '  + quantidade * <?php echo $preco; ?> 
+		      document.getElementById('valorPg-b').innerHTML = 'R$:  '  + quantidade * <?php echo $preco; ?>
 		      } else{
 		       document.getElementById("valorPg").innerHTML =  '';
 		      }
@@ -333,11 +296,11 @@
 		   });
 		 });
         
-		let valDigitado  =  document.getElementById('quantidade > 9');
+		let valDigitado  =  document.getElementById('quantidade');
         let conf = document.getElementById("conf");
         if(conf)
 	    conf.addEventListener("click", function(){
-	    a = valDigitado.value;
+	    let a = valDigitado.value;
 	     
 	   if(a > <?php echo $quantidade; ?> ){
 	    	alert('Não temos essa quantidade em estoque');

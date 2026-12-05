@@ -4,8 +4,8 @@
   <div class="container text-secondary">
     <h1>Envie uma foto do seu produto.</h1>
    </div>
-   <div class="container border border-primary bg-light ">
-    <h1>Envie uma foto  </h1>
+   <div class="container border border-primary bg-light">
+    <h1>Envie uma foto</h1>
    <h2>Selecione um arquivo de imagem.</h2>
    
    <form enctype="multipart/form-data" action="../logica/upload.php" method="post" class="was-validated">
@@ -18,14 +18,16 @@
 	 </div>
      <div class="form-group">
        <label>Descrição</label>
-	   <textarea  class="form-control" placeholder="Breve descrição..." name="descricao_produto" type="textarea" required></textarea>
+	   <textarea  class="form-control" placeholder="Breve descrição..." name="descricao_produto" required></textarea>
 	   <div class="valid-feedback">Ok.</div>
 	   <div class="invalid-feedback">Por favor, preencha este campo.</div>
 	 </div>
+	  <div class="form-group">
 	   <label>Selecione um arquivo.</label>
 	   <input type="file" class="form-control" name="imagem" required>
 	 <div class="valid-feedback">OK.</div>
-	 <div class="invalid-feedback">Clique aqui.</div>
+	 <div class="invalid-feedback">Selecione um arquivo de imagem.</div>
+	</div>
 	 <div class="form-group form-check">
 	  <label class="form-check-label">
 	  <input class="form-check-input" type="checkbox" name="remember" required> Confirme.
@@ -41,22 +43,22 @@
     <h1 style='color:red;text-align: center;'>Produtos cadastrados na base de dados.</h1><div class="table-responsive">
    <table id="prod_t" class="table table-bordered border-primary">
     <tr class="bg-success">
-    <td align="center">
+    <td class="text-center">
       Código
 	</td>
-	<td align="center">
+	<td class="text-center">
 		Produto
 	</td>
-	 <td align="center">
+	 <td class="text-center">
 		Descrição
 	 </td>
-	 <td align="center">
+	 <td class="text-center">
 		Nome da imagem
 	 </td>
-	<td align="center">
+	<td class="text-center">
 		Tamanho
 	</td>
-	<td align="center">
+	<td class="text-center">
 		Visualizar imagem
 	 </td>
    </tr>
@@ -65,35 +67,33 @@
   $resultado = mysqli_query($conexao, $sql);
 
   if(!$resultado) {
-  	die("Erro na consulta: " . mysql_error($conexao));
+  	die("Erro na consulta: " . mysqli_error($conexao));
   }
 
    if($resultado->num_rows === 0) {
-     echo "<h3 class='text-info'>
-       Não temos produtos nesta página por enquanto!
-           </h3>";
+     echo "<h3 class='text-info'>Não temos produtos nesta página por enquanto!</h3>";
       echo "<script>  
               document.getElementById('prod_t').style.display = 'none'; 
             </script>" ; 
        }           
     while($arquivos = mysqli_fetch_array($resultado)){?>
 	  <tr>
-	   <td align="center">
+	   <td class="text-center">
 	    <?php echo $arquivos['codigo']; ?>
 	   </td>
-	  <td align="center">
-		 <?php echo $arquivos['evento']; ?>
+	  <td class="text-center">
+		 <?php echo htmlspecialchars($arquivos['evento'], ENT_QUOTES, 'UTF-8'); ?>
 	  </td>
-	  <td align="center">
+	  <td class="text-center">
 		<?php echo $arquivos['descricao']; ?>
 	  </td>
-	  <td align="center">
+	  <td class="text-center">
 	    <?php echo $arquivos['nome_imagem']; ?>
 	  </td>
-	  <td align="center">
+	  <td class="text-center">
 	    <?php echo $arquivos['tamanho_imagem']; ?>
 	  </td>
-      <td align="center">
+      <td class="text-center">
 		<?php echo '<a href="../logica/ver_imagem.php?id='.$arquivos['codigo'].
 		'">Produto : '.$arquivos['nome_imagem'].'</a>';  ?>
 		</td>

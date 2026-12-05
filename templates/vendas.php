@@ -1,114 +1,117 @@
  
  <?php  include '../logica/autentica_login.php'; ?>
-   <h2 class='text-center  text-info'> Produtos ilustrativos enviados por  Internautas</h2>
+   <h2 class='text-center text-info'> Produtos ilustrativos enviados por  Internautas</h2>
    <div class="table-responsive">
-   <table class="table" border="1">
-     <tr class="bg-info" >
-		<td align="center">
-			Código
-	    </td>
-       <td align="center">
-			Imagem
-		</td>
-        <td align="center">
-		    Preços
-		</td>
-		<td align="center">
-			Descrição
-		</td>
-		<td align="center">
-			Nome 
-		</td>
-     </tr>
+   <table class="table table-bordered">
+   	<thead>
+     <tr class="bg-info text-center">
+                <th scope="col">Código</th>
+                <th scope="col">Imagem</th>
+                <th scope="col">Preços</th>
+                <th scope="col">Descrição</th>
+                <th scope="col">Nome</th>
+            </tr>
+        </thead>
+    <tbody>
    
    <?php
     
-    $sql = 'SELECT preco FROM adminpreco';
-	$result = $conexao->query($sql);
-	if ($result->num_rows > 0) {
-	   while($row = $result->fetch_row()) {
-			$preco =  $row[0] ;
-		    $_SESSION["preco"]  = $preco;
+    $sqlPreco = "SELECT preco FROM adminpreco LIMIT 1";
+	$resultPreco = mysqli_query($conexao, $sqlPreco);
+	if(!$resultPreco) {
+		  die("Erro na consulta: " . mysqli_error($conexao));
+	   }
 
-		 }
-	   
-	   } else {
-	    echo "0 results";
-	}
+	  $rowPreco = mysqli_fetch_assoc($resultPreco);
+	  $preco = !empty($rowPreco['preco']) ? $rowPreco['preco'] : 'consulte';
+	  $_SESSION['preco'] = $preco;
 
-    $sql = 'SELECT codigo FROM imagens';
-	$result = $conexao->query($sql);
-	if ($result->num_rows > 0) {
-	     while($row = $result->fetch_row()) {
-			 $codigo =  $row[0];
-		     $_SESSION['codigo'] = $codigo;
+    $sqlVerifica = 'SELECT codigo FROM imagens';
+	$resultVerifica = mysqli_query($conexao, $sqlVerifica);
+	if (!$resultVerifica) {
+		  die("Erro na consulta: " . mysqli_error($conexao));
+	    }
 
-		 }
+	    if(mysqli_num_rows($resultVerifica) == 0) {
+	    	echo "
+	    	 <tr>
+	    	  <td colspan='5'>
+	    	   <h1 class='text-center text-primary'>Não temos nenhum produto aqui ainda...</h1>
+	    	    </td>
+	    	  </tr>";
+	    }
 
-		
-		} else {
-	      echo "<h1 class='text-center text-primary' > Não temos  nehum produto aqui ainda... </h1>";
-          echo  "<script>;
-                       alert('Compra  cadastrada !');
-                       document.getElementById('semItens').style.display = 'none';
-                       document.getElementById('textoAcima').style.display = 'none';
-                       
-                       
-               </script>";  
-	  }
+	$sql = 'SELECT codigo, imagem, descricao, nome_imagem FROM imagens LIMIT 14';
+    $resultado = mysqli_query($conexao, $sql);
 
-	$sql = 'SELECT codigo,imagem,descricao,nome_imagem FROM imagens LIMIT 14';
-    $resultado = mysqli_query($conexao,$sql);
+    if(!$resultado) {
+    	die("Erro na consulta: " . mysqli_error($conexao));
+    }  
 
-    while ($row = mysqli_fetch_array($resultado)) {?>   
+    while($row = mysqli_fetch_assoc($resultado)) {
+    	$codigo = htmlspecialchars($row['codigo'], ENT_QUOTES, 'UTF-8');
+    	$descricao = htmlspecialchars($row['descricao'], ENT_QUOTES, 'UTF-8');
+    	$nomeImg = htmlspecialchars($row['nome_imagem'], ENT_QUOTES, 'UTF-8');
+    ?>
    
     <tr>
-	<td align="center">
+	<td class="text-center">
 	<?php echo $row['codigo']; ?>
 	</td>
-	<td align="center">
-	<?php echo   $img_template = '<img src="data:image/jpg;base64,'. base64_encode($row['imagem']) . '" alt= "produtos" width="600" height="200">';
+	<td class="text-center">
+	 <img src="data:image/jpg;base64,<?php echo base64_encode($row['imagem']);?>"
+	  alt="produto" width="600" height="200">
+     </td>
 
-          ?>
-          
-      </td>
+	<td class="text-center">
+      <div class="card text-center container" style="width: 38rem;">
+       <div class="card-body">
+         <h5 class="card-title text-info">
+           Produto à venda, preço único
+          </h5>
+            <p class="text-success">
+              R$: <?php echo $preco; ?>
+             </p>
+             
+             <p class="card-text text-danger">
+               Todos os produtos enviados por nossos internautas são ilustrativos.
+             </p>
 
-	<td align="center">
-	
-	<?php 
-	      echo  '<div  class="card text-center container" style=" width: 38rem;">';
-	      echo  '<div class="card-body">';
-          echo  '<h5 class="card-title text-info">Produto á venda preço único</h5>';
-          echo  '<p class="text-success"> R$ :  '  . $preco . '</p>';
-		  echo  '<p class="card-text text-danger">Todos os produtos enviadas por nossos internautas são  ilustrativos .</p>';
-		  echo  '<p class="text-success">Seu Produto é garantido !  </p>';
-          echo  '<a href="pedidos.php?id='.$row['codigo'].
-	'"   class="btn btn-primary ">Comprar  </a>';  
+              <p class="text-success">
+                Seu produto é garantido!
+              </p>
 
-          echo  ' </div>';
-          echo  '</div>';
+              <a href="pedidos.php?id=<?php echo $codigo; ?>"
+               class="btn btn-primary">
+                Comprar
+               </a>
 
-	      ?>
-	</td>
+           </div>
+        </div>
+     </td>
 
+         <td class="text-center">
+           <?php echo $descricao; ?>
+         </td>
+         <td class="text-center">
+           <?php echo $nomeImg; ?>
+         </td>
+     </tr>
+   <?php
+        }
 
-	<td align="center">
-	<?php echo $row['descricao']; ?>
-	</td>
+        mysqli_free_result($resultado);
+        mysqli_free_result($resultPreco);
+        mysqli_close($conexao);
+        ?>
 
-	   <td align="center">
-	      <?php echo $row['nome_imagem']; ?>
+        </tbody>
 
-	    </td>
-
-    </tr>
-
-     <?php } ?>
- </table>
+    </table>
 </div>
     
     <br><br><br><br>
-    <?php  include('../templates/footer_b.php'); ?>
+    <?php  include "../templates/footer_b.php"; ?>
     <script src="../jQuery/jquery.js"></script>
 	<script src="../jQuery/bootstrap.bundle.min.js"></script>
 
