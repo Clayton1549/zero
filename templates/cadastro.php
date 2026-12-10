@@ -68,7 +68,8 @@
 		<button type="submit" class="btn btn-primary">Enviar</button>
          </form>
 	</div>
-	
+	<br>
+	<?php include "footer_b.php";?>
 	<script src="../jQuery/jquery.js"></script>
 	<script src="../jQuery/bootstrap.bundle.min.js"></script>
 </body>

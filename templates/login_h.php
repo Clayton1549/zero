@@ -58,7 +58,8 @@
 	<br><br>
 	</form>
   </div>
-
+  <br><br><br><br><br>
+  <?php include "footer_b.php"?>;
   <script src="../jQuery/jquery.js"></script>
   <script src="../jQuery/bootstrap.bundle.min.js"></script>
 			   

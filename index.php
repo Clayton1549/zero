@@ -99,7 +99,7 @@
 	  <p>Oferecer aos nossos usuários uma experiência de compra segura é um dos objetivos da plataforma, proporcionando uma navegação simples e agradável.</p>
     </div>
 
-    <?php include "templates/footer_b.php";?>
+    <?php include "templates/footer_b.php"; ?>
     <script src="jQuery/jquery.js"></script>
 	<script src="jQuery/bootstrap.bundle.min.js"></script>
   

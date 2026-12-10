@@ -26,7 +26,7 @@
     		 $x =  $_SESSION["inicio"] = date("d-m-Y H:i");
          $d = preg_replace("/[-]/" , "/" , $x);
     		 echo"<p style = 'margin:10px ; color:#0F0A0A'>$d</p>";
-    		 echo "<p style = 'margin:10px; color:blue;'>Olá, $logado;</p>";
+    		 echo "<p style = 'margin:10px; color:blue;'>Olá, $logado!</p>";
 				} else {
 				
         header("Location: index.php");
@@ -42,7 +42,7 @@
         $bairro = $_POST["bairro"];
         $logradouro = $_POST["logradouro"];
         $numero = $_POST["numero"];
-        $complemento = $_POST["compelemento"];
+        $complemento = $_POST["complemento"];
         $referencia = $_POST["referencia"];
         $uf = $_POST["estado"];
         $cidade = $_POST["cidade"];
@@ -52,7 +52,7 @@
        
        if($email != $confirma)
          {
-          echo "<script language='javascript' type='text/javascript'>alert('E-mails não conferem');window.location.href='../templates/vendas.php';</script>";
+          echo "<script language='javascript' type='text/javascript'>alert('Os e-mails não conferem');window.location.href='../templates/vendas.php';</script>";
             exit;
           }
          
@@ -60,34 +60,34 @@
 
           if (valida_cpf($cpf)) {
             } else {
-            echo "<script language='javascript' type='text/javascript'>alert('CPF inválido !');window.location.href='../templates/vendas.php';</script>";
+            echo "<script language='javascript' type='text/javascript'>alert('CPF inválido!');window.location.href='../templates/vendas.php';</script>";
               exit;
              } 
                 
             echo "<div style='font-size: 22px;' class='container-fluid text-info'>";
-            echo "Produto Selecionado : " . htmlspecialchars($nome_produto_selecionado, ENT_QUOTES, 'UTF-8');
+            echo "Produto Selecionado: " . htmlspecialchars($nome_produto_selecionado, ENT_QUOTES, 'UTF-8');
             echo "<br>";
             echo "Nome: " . htmlspecialchars($usuario, ENT_QUOTES, 'UTF-8');
             echo "<br>";
-            echo "Número do pedido : " . $_SESSION['numeroPedido'] . $numero_cpf; 
+            echo "Número do pedido: " . htmlspecialchars($_SESSION['numeroPedido'], ENT_QUOTES, 'UTF-8') . htmlspecialchars($numero_cpf, ENT_QUOTES, 'UTF-8'); 
             echo "<br>";
             echo "Email: " . htmlspecialchars($email, ENT_QUOTES, 'UTF-8');
             echo "<br>";
-            echo "Cpf: " . $numero_cpf;
+            echo "CPF: " . htmlspecialchars($numero_cpf, ENT_QUOTES, 'UTF-8');
             echo "<br>";
-            echo "Cep: " . $cp;
+            echo "CEP: " . htmlspecialchars($cp, ENT_QUOTES, 'UTF-8');
             echo "<br>";
             echo "Bairro: " . htmlspecialchars($bairro, ENT_QUOTES, 'UTF-8');
             echo "<br>";
-            echo "Logradouro : " . htmlspecialchars($logradouro, ENT_QUOTES, 'UTF-8');
+            echo "Logradouro: " . htmlspecialchars($logradouro, ENT_QUOTES, 'UTF-8');
             echo "<br>";
-            echo "Número: " . $numero;
+            echo "Número: " . htmlspecialchars($numero, ENT_QUOTES, 'UTF-8');
             echo "<br>";
-            echo "Complemento: " . $complemento;
+            echo "Complemento: " . htmlspecialchars($complemento, ENT_QUOTES, 'UTF-8');
             echo "<br>";
-            echo "Referência : " . htmlspecialchars($referencia, ENT_QUOTES, 'UTF-8');
+            echo "Referência: " . htmlspecialchars($referencia, ENT_QUOTES, 'UTF-8');
             echo "<br>";
-            echo "Estado : " . $uf;
+            echo "Estado: " . htmlspecialchars($uf, ENT_QUOTES, 'UTF-8');
             echo "<br>";
             echo "Cidade: " . htmlspecialchars($cidade, ENT_QUOTES, 'UTF-8');
             echo "<br>";
@@ -96,7 +96,7 @@
             echo "</div>";
        ?>
    
-   <div class="container-fluid col-lg-6 col-xl-4">
+    <div class="container-fluid col-lg-6 col-xl-4">
     <div class="mb-5 mt-5 mr-4 ml-4 pt-4">
       <select id="selecionarItem" class="form-control text-info">
           <option>Escolha a forma de pagamento</option>
@@ -136,15 +136,15 @@
         <form class="was-validated" method="post" action="../templates/concluircartao.php">
           <div class="form-group">
              <legend class="text-center text-info">Cartão de débito</legend>
-             <input class="form-control" type="text" id="carNome-d" name="debito" placeholder="Nome no cartão ou banco" required>
+             <input class="form-control" type="text" id="carNome-d" name="debito" placeholder="Nome no cartão ou nome do banco" required>
              <div class="valid-feedback">Ok.</div>
-             <div class="invalid-feedback">Prêencha com o número que está atrás do cartão.</div>
+             <div class="invalid-feedback">Preencha com o número que está atrás do cartão.</div>
            </div>
 
          <div class="form-group">
              <input class="form-control" type="text" id="bandeira" name="bandeira" placeholder="Digite o número de cartão" maxlength="16" required>
              <div class="valid-feedback">Ok.</div>
-             <div class="invalid-feedback">Preenha com o número do catão.</div>
+             <div class="invalid-feedback">Preencha com o número do cartão.</div>
            </div>
           <button id="c-debito" class="btn btn-outline-success">Enviar</button>
        </form>
@@ -153,26 +153,26 @@
 
      <div id="boleto" style="display: none;" class="container border border-info col-lg-6 col-xl-9">
      <div class="mb-5 mt-5 mr-4 ml-4 pt-4">
-      <form  method="post" action="../templates/boleto_unibanco.php"   class="was-validated">
+      <form  method="post" action="../templates/boleto_unibanco.php" class="was-validated">
       <div class="form-group">
         <h1 class="text-center text-info">Boleto</h1>
           <?php 
             $valor_boleto = $quantidade * $preco;
             echo "<h1> Você escolheu: $nome_produto_selecionado</h1>";
-            echo "<h1 class='text-primary'>Confira o nome</h1>";
+            echo "<h1 class='text-primary'>Confira seu nome</h1>";
             echo "<input class='form-control' type='text' name='nomebol' id='nomebol'  value='$usuario'>"; 
             echo "<h1>Valor: R$ $valor_boleto</h1>"; 
             echo "<input class='form-control' type='hidden' name='boletoVal' id='boletoVal' value= '$valor_boleto'>"; 
             echo "<h1 class='text-primary'>Confira o endereço</h1>"; 
             echo "<input class='form-control' type='text' name='enderecobol' id='enderecobol' value='{$logradouro} {$numero}'>";
-            echo "<h1 class='text-primary' class='text-primary'>Confira cidade, estado e CEP</h1>";  
+            echo "<h1 class='text-primary'>Confira a cidade, o estado e o CEP</h1>";  
             echo "<input class='form-control' type='text' name='c_e_cp' id='c_e_cp' value=' $cidade $uf $cp'>";
             echo "<h1>Quantidade: $quantidade</h1>";  
             echo "<input class='form-control' type='hidden' name='quantidade' id='quantidade' value='$quantidade'>";
                      
           ?>
     </div>
-    <button onclick="if(!confirm('Tem certeza que quer gerar o boleto ?')) return false;"  id="boleto-b" class="btn btn-outline-success">Criar boleto</button> 
+    <button onclick="if(!confirm('Tem certeza de que deseja gerar o boleto?')) return false;"  id="boleto-b" class="btn btn-outline-success">Gerar boleto</button> 
                
          </form>
       </div>
