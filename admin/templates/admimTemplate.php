@@ -1,4 +1,4 @@
-<?php  include '../inicio_footer_validacao/autentication_admin.php'; ?>
+   <?php  include '../inicio_footer_validacao/autentication_admin.php'; ?>
   
    <div class="container">
      <h1 class="text-center text-info">Central de administração do site</h1>

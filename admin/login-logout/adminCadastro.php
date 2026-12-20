@@ -19,11 +19,10 @@
   $confirma = $_POST["confirmar"];
  
  if($_POST["senha"] !== $_POST["confirmar"]) {
- 	echo "Senhas diferentes";
-    exit;
+ 	die("As senhas não coincidem.");
  }
 if(!filter_var($usuario, FILTER_VALIDATE_EMAIL)) {
-	die("Email inválido !");
+	die("Email inválido!");
 }
 
 $senha = password_hash($_POST["senha"], PASSWORD_DEFAULT);

@@ -2,11 +2,11 @@
    if(session_status() === PHP_SESSION_NONE){
 	    session_start();
 	 }
-	if(!isset($_SESSION["user"]) || !isset($_SESSION["senha"])) {
+	if(!isset($_SESSION["user"]) || ($_SESSION["senha"] ?? false) !== true) {
 	   header("Location:../index.php");
 	   exit;
 	 }
-	require_once __DIR__. '/../logica/include_bd.php';
+	require_once __DIR__.'/../logica/include_bd.php';
   ?>
 <!DOCTYPE html>
 <html lang="pt-BR">
@@ -23,12 +23,14 @@
 	  </div>
       <hr>
       <?php 
-       $logado = $_SESSION["user"];
-       date_default_timezone_set('America/Sao_Paulo');
-       $x = $_SESSION["inicio"] = date("d-m-Y H:i");
-       $d = preg_replace('/[-]/','/', $x);
-       echo "<p style='margin:10px;color:#0FOAOA'>$d</p>";
-       echo "<p style='margin:10px;color:blue;'>Olá, $logado</p>";
+        $logado = $_SESSION["user"];
+        date_default_timezone_set('America/Sao_Paulo');
+       if(!isset($SESSION["inicio"])) {
+        	$_SESSION["inicio"] = date("d/m/Y H:i");
+        }
+        $d = $_SESSION["inicio"];
+        echo "<p style='margin:10px;color:#0FOAOA'>$d</p>";
+        echo "<p style='margin:10px;color:blue;'>Olá, $logado</p>";
      ?>
       <div class="container-fluid">
       <div class="row">
@@ -177,7 +179,7 @@
 	</div>
 		<div class="form-group">
 		 <label for="inputReferncia">Referência</label>
-         <input type="text" class="form-control" id="referencia" name="referencia" placeholder=" Proximidade, estação de trem, etc." required  >
+         <input type="text" class="form-control" id="referencia" name="referencia" placeholder="Proximidade, estação de trem, etc." required  >
 	</div>
 	    <div class="form-row">
 		<div class="form-group col-md-6">

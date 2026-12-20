@@ -1,4 +1,3 @@
- 
  <?php  include '../logica/autentica_login.php'; ?>
    <h2 class='text-center text-info'> Produtos ilustrativos enviados por  Internautas</h2>
    <div class="table-responsive">
@@ -13,10 +12,10 @@
             </tr>
         </thead>
     <tbody>
-   
-   <?php
+  
+  <?php
     
-    $sqlPreco = "SELECT preco FROM adminpreco LIMIT 1";
+  $sqlPreco = "SELECT preco FROM adminpreco LIMIT 1";
 	$resultPreco = mysqli_query($conexao, $sqlPreco);
 	if(!$resultPreco) {
 		  die("Erro na consulta: " . mysqli_error($conexao));
@@ -106,8 +105,7 @@
         ?>
 
         </tbody>
-
-    </table>
+   </table>
 </div>
     
     <br><br><br><br>

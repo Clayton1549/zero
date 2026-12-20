@@ -2,11 +2,11 @@
   if(session_status() === PHP_SESSION_NONE) {
     session_start();
   } 
-  if(!isset($_SESSION["user"]) || !isset($_SESSION["senha"])) {
+  if(!isset($_SESSION["user"]) || ($_SESSION["senha"] ?? false) !== true) {
     header("Location:../index.php");
     exit;
   }
-  require_once __DIR__ . "/../logica/include_bd.php";
+  require_once __DIR__."/../logica/include_bd.php";
 ?>
 
 <!DOCTYPE html>
@@ -23,8 +23,10 @@
      if((isset ($_SESSION["user"]) == true) and (isset ($_SESSION["senha"]) == true)){
          $logado = $_SESSION['user'];
     		 date_default_timezone_set("America/Sao_Paulo");
-    		 $x =  $_SESSION["inicio"] = date("d-m-Y H:i");
-         $d = preg_replace("/[-]/" , "/" , $x);
+    	 if(!isset($_SESSION["inicio"])) {
+           $_SESSION["inicio"] = date("d/m/Y H:i");
+         }
+         $d = $_SESSION["inicio"];
     		 echo"<p style = 'margin:10px ; color:#0F0A0A'>$d</p>";
     		 echo "<p style = 'margin:10px; color:blue;'>Olá, $logado!</p>";
 				} else {

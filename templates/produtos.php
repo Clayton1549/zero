@@ -11,14 +11,14 @@
    <form enctype="multipart/form-data" action="../logica/upload.php" method="post" class="was-validated">
      <input type="hidden" name="MAX_FILE_SIZE" value="99999999"/>
 	  <div class="form-group">
-	   <label >Nome do produto</label>
+	   <label>Nome do produto</label>
 	   <input type="text" class="form-control" placeholder="Nome do produto..." name="nome_produto" required>
 	   <div class="valid-feedback">Ok.</div>
 	   <div class="invalid-feedback">Por favor, preencha este campo.</div>
 	 </div>
      <div class="form-group">
        <label>Descrição</label>
-	   <textarea  class="form-control" placeholder="Breve descrição..." name="descricao_produto" required></textarea>
+	   <textarea class="form-control" placeholder="Breve descrição..." name="descricao_produto" required></textarea>
 	   <div class="valid-feedback">Ok.</div>
 	   <div class="invalid-feedback">Por favor, preencha este campo.</div>
 	 </div>

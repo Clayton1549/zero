@@ -44,15 +44,18 @@
      
      <?php
          session_start();
-          include '../../admin/login-logout/include_bd.php';
-           if((isset ($_SESSION['email']) == true) and (isset ($_SESSION['senha']) == true)){
-	           $logado = $_SESSION['email'];
-			   echo "<p style = 'margin:10px; color:green;'> Olá . $logado;</p>";
-				 } else {
-				
-			     header("Location: ../index.php");	
-                }
-
+          include "../../admin/login-logout/include_bd.php";
+          
+          if(session_status() === PHP_SESSION_NONE) {
+             	session_start();
+             }
+             if(!isset($_SESSION["email"]) || ($_SESSION["admin_autenticado"] ?? false) !== true) {
+             	header("Location:../index.php");
+             	exit;
+             } 
+              
+              $logado = $_SESSION['email'];
+              echo "<p style = 'margin:10px; color:green;'> Olá: $logado;</p>";
 	         ?>
 
        <script>

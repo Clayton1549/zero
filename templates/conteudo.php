@@ -3,7 +3,7 @@
  ?>	       
   <div class="bodyFolha">
    <div class="container folha" id="folha">
-     <h1 class="text-info">Alguns dos nossos produtos disponíveis</h1>
+     <h1 class="text-info">Alguns dos nossos produtos disponíveis.</h1>
   
     <div class="card">
       <img class="card-img-top img-thumbnail img-fluid img-card-fixa" src="../images/produtos/art.jpg" alt="Quadro decorativo de arte">

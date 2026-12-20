@@ -3,7 +3,7 @@
   <head>
   <meta charset="utf-8">
   <title>cadastro</title>
-  <link href="../bootstrap/bootstrap.min.css"  rel="stylesheet">
+  <link href="../bootstrap/bootstrap.min.css" rel="stylesheet">
   <link rel="stylesheet" href="../css/img.css">
   <link rel="shortcut icon" href="../images/favicon/favicon.png" /> 
 </head>
