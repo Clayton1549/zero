@@ -1,19 +1,19 @@
    <?php  include '../inicio_footer_validacao/autentication_admin.php'; ?>
   
    <div class="container">
-     <h1 class="text-center text-info">Central de administração do site</h1>
-     <p class="text-center text-info">Escolha uma tarefa...</p>
+     <h1 class="text-center text-info">Central de Administração do Site</h1>
+     <p class="text-center text-info">Escolha uma tarefa:</p>
      <div>
-       <a href="../templates/atualizaPreco.php">Atualizar preco</a>
+       <a href="../templates/atualizaPreco.php">Atualizar preço</a>
     </div>
     <div>
-      <a href="../templates/estoque.php">Controle de Estoque</a>
+      <a href="../templates/estoque.php">Controle de estoque</a>
     </div>
     <div>
       <a href="../templates/pedidos.php">Confirmar compra</a>
     </div>
     <div>
-      <a href="../templates/controleUsuario.php">Controle de usuário</a>
+      <a href="../templates/controleUsuario.php">Controle de usuários</a>
     </div>
   </div>
  
