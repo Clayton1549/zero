@@ -1,80 +1,78 @@
 <?php 
  include "../inicio_footer_validacao/autentication_admin.php"; 
  include "../login-logout/include_bd.php";
-?>
+ ?>
 <div class="container">
 <table class="table table-bordered border-primary text-light">
    <tr class="bg-primary">
-     <td align="center">Id</td>
-     <td align="center">Produto</td>
-     <td align="center">Numero do pedido</td>
-     <td align="center">Nome</td>
-     <td align="center">Email</td>
-     <td align="center">Cpf</td>
-     <td align="center">Valor compra</td>
-     <td align="center">Cp</td>
-     <td align="center">Pendencias</td>
-     <td align="center">Comfirmar</td>
+     <td class="text-center">ID</td>
+     <td class="text-center">Produto</td>
+     <td class="text-center">Número do pedido</td>
+     <td class="text-center">Nome</td>
+     <td class="text-center">E-mail</td>
+     <td class="text-center">CPF</td>
+     <td class="text-center">Valor da compra</td>
+     <td class="text-center">CEP</td>
+     <td class="text-center">Pendências</td>
+     <td class="text-center">Confirmar</td>
 </tr>
 <?php
-   $sql = "SELECT id_pedido, produto, numero_pedido, nome, email, cpf, valor, cep,status FROM pedido";
+   $sql = "SELECT id_pedido, produto, numero_pedido, nome, email, cpf, valor, cep, status FROM pedido";
      $resultado = mysqli_query($conexao,$sql);
 
   while($row = mysqli_fetch_array($resultado)) {?>   
     <tr class="text-info">
-      <td align="center">
-      <?php echo $row['id_pedido']; ?>
+      <td class="text-center">
+      <?php echo (int) $row['id_pedido']; ?>
     </td>
  
-      <td align="center">
-      <?php echo $row['produto']; ?>
+      <td class="text-center">
+      <?php echo htmlspecialchars($row['produto'], ENT_QUOTES, 'UTF-8'); ?>
     </td>
    
       <td align="center">
-      <?php echo $row['numero_pedido']; ?>
+      <?php echo htmlspecialchars($row['numero_pedido'], ENT_QUOTES, 'UTF-8'); ?>
     </td>
   
-      <td align="center">
-      <?php echo $row['nome']; ?>
+      <td class="text-center">
+      <?php echo htmlspecialchars($row['nome'], ENT_QUOTES, 'UTF-8'); ?>
     </td>
    
       <td align="center">
-      <?php echo $row['email']; ?>
+      <?php echo htmlspecialchars($row['email'], ENT_QUOTES, 'UTF-8'); ?>
     </td>
     
-      <td align="center">
-      <?php echo $row['cpf']; ?>
+      <td class="text-center">
+      <?php echo htmlspecialchars($row['cpf'], ENT_QUOTES, 'UTF-8'); ?>
     </td>
     
-      <td align="center">
-      <?php echo $row['valor']; ?>
+      <td class="text-center">
+      <?php echo number_format((float) $row['valor'], 2, ',', '.'); ?>
     </td>
      
-    <td align="center">
-      <?php echo $row['cep']; ?>
+    <td class="text-center">
+      <?php echo htmlspecialchars($row['cep'], ENT_QUOTES, 'UTF-8'); ?>
     </td>
     
     <td class="text-primary" align="center">
     
-    <?php echo $row['status']; ?>
+    <?php echo htmlspecialchars($row['status'], ENT_QUOTES, 'UTF-8'); ?>
     </td>
      <td class="text-primary" align="center">
+      
       <?php 
         if($row['status'] != 'Status compra ok' ) {
         
          echo "<form action='../login-logout/status.php' method='post'>
                 <input type='hidden' name='idmg' value ='{$row['id_pedido']}'>
-                <button type='submit' class='btn btn-outline-primary text-danger'>Cofirmar compra</button> 
+                <button type='submit' class='btn btn-outline-primary text-danger'>Confirmar compra</button> 
                 </form>"; 
             } else if($row['status'] == 'Status compra ok') {
               echo "<form action='../estoque/excluirstatus.php' method='post'>
                     <input type='hidden' name='idmg' value ='{$row['id_pedido']}'>
                    <button type='submit' class='btn btn-outline-primary text-danger'>Excluir registro</button> 
                    </form>"; 
-            
-            } else {
-                  echo "Parece que algo está errado !???";
-                }
+            } 
        ?>
       </td>
    </tr>

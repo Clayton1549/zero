@@ -181,7 +181,7 @@
   </div>
  <br><br><br><br>
   
-  <?php  //include('verificaPedidos.php');?>
+  <?php  include('verificaPedidos.php');?>
   <?php  include "../templates/footer_b.php";?>
   <script src="../jQuery/jquery.js"></script>
   <script src="../javascript/valida.js"></script>

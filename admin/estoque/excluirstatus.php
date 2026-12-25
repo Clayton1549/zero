@@ -1,14 +1,18 @@
 <?php
   include "../../admin/login-logout/include_bd.php";
- empty($_POST["idmg"]) ? header("Location:../templates/pedidos.php") : $id = $_POST["idmg"];
-
-  echo $id;
+  if(empty($_POST["idmg"]) || !is_numeric($_POST["idmg"])) {
+      header("Location:../templates/pedidos.php");
+      exit;
+     } 
+   
+   $id = $_POST["idmg"];
+      
 
    $excluirStatus = "DELETE FROM pedido WHERE id_pedido = ?";
-   $stmt = $conexao->prepare($excluirStatus); // ← FALTAVA O ;
+   $stmt = $conexao->prepare($excluirStatus); 
 
  if(!$stmt) {
-    die("Error prepare: " . $conexao->error);
+    die("Erro ao preparar a consulta: " . $conexao->error);
  }
 
    $stmt->bind_param("i",  $id);
@@ -19,9 +23,10 @@
 
    $lns = $stmt->affected_rows;
 
+   $stmt->close();
+
   if($lns > 0) {
-     echo "<h1>$lns linhas afetadas</h1>";
-     header("Location: ../../../templates/pedidos.php");
+     header("Location: ../templates/pedidos.php");
     exit;
 } else {
     echo "<h3>Nenhum registro encontrado para excluir!</h3>";
